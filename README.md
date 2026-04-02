@@ -11,31 +11,32 @@ Classic binary classification competition on Kaggle.
 - Target: Survived (0 = No, 1 = Yes)
 
 ## Method
-- Extensive feature engineering:
-  - Title extracted from passenger names (Mr, Mrs, Miss, Master)
-  - FamilySize, IsAlone, FamilyGroup
-  - Deck extracted from Cabin number
-  - WomenChild flag (women and children first policy)
-  - Age × Pclass interaction
-  - AgeBand, FareBand, Embarked
-- Model: XGBoost Classifier
-- Evaluation: 5-fold Cross Validation
+- Feature engineering:
+  - Title extracted from passenger names (Mr, Mrs, Miss, Master, Rare)
+  - FamilySize = SibSp + Parch + 1
+  - IsAlone flag for solo travellers
+  - Age filled by median per Title group
+  - AgeBand and FareBand bucketing
+  - Embarked port encoding
+- Models explored: XGBoost, Random Forest, LightGBM, Gradient Boosting
+- Final model: XGBoost Classifier
 - Overfitting controlled via max_depth, gamma, min_child_weight
+- Evaluation: 5-fold Cross Validation
 
 ## Results
 
 | Metric | Score |
 |---|---|
-| Training Accuracy | 87.78% |
-| CV Mean Accuracy | 83.84% |
-| **Kaggle Score** | **0.760** |
+| CV Mean Accuracy | 84.07% |
+| **Kaggle Leaderboard Score** | **0.760** |
 
 ## Business Relevance
-Demonstrates end-to-end ML pipeline — from raw data 
-to feature engineering to model tuning to submission. 
-Shows understanding of when to stop optimising and 
-ship a result, a critical skill in real data roles.
+Demonstrates a complete ML pipeline from raw data to 
+leaderboard submission. Shows practical understanding 
+of feature engineering, overfitting control, and model 
+evaluation — skills directly transferable to fraud detection, 
+risk scoring, and customer churn prediction in finance.
 
 ## Tools & Skills
-Python · Pandas · XGBoost · Scikit-learn · 
+Python · Pandas · XGBoost · LightGBM · Scikit-learn · 
 Feature Engineering · Cross Validation · Kaggle
